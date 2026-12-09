@@ -1,0 +1,31 @@
+databases:
+  - name: transcription-db
+    plan: free
+    databaseName: transcriptions
+    user: transcription_user
+
+services:
+  - type: web
+    name: real-time-transcription-api
+    runtime: docker
+    plan: free
+    rootDir: real-time-transcription/backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: transcription-db
+          property: connectionString
+      - key: STT_PROVIDER
+        value: whisper
+      - key: WHISPER_MODEL
+        value: base
+      - key: WHISPER_DEVICE
+        value: cpu
+      - key: WHISPER_COMPUTE_TYPE
+        value: int8
+      - key: TTS_VOICE
+        value: hi-IN-SwaraNeural
+      - key: GEMINI_API_KEY
+        sync: false
