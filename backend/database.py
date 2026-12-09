@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
@@ -14,7 +15,21 @@ raw_database_url = (os.getenv("DATABASE_URL") or "").strip().strip("\"'").strip(
 DATABASE_URL = raw_database_url or DEFAULT_SQLITE_URL
 
 if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg2://", 1)
+elif DATABASE_URL.startswith("postgresql+psycopg://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql+psycopg://", "postgresql+psycopg2://", 1
+    )
+
+if DATABASE_URL.startswith("postgresql"):
+    parsed_url = urlsplit(DATABASE_URL)
+    query_params = parse_qsl(parsed_url.query, keep_blank_values=True)
+    filtered_query = [
+        (key, value)
+        for key, value in query_params
+        if (key, value) != ("channel_binding", "require")
+    ]
+    DATABASE_URL = urlunsplit(parsed_url._replace(query=urlencode(filtered_query)))
 
 engine_kwargs = {}
 if DATABASE_URL.startswith("sqlite"):
