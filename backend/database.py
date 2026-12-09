@@ -8,9 +8,9 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
-DEFAULT_SQLITE_URL = f"sqlite:///{(BASE_DIR / 'transcriptions.db').as_posix()}"
+DEFAULT_SQLITE_URL = "sqlite:///./transcriptions.db"
 
-raw_database_url = os.getenv("DATABASE_URL", "").strip()
+raw_database_url = (os.getenv("DATABASE_URL") or "").strip().strip("\"'").strip()
 DATABASE_URL = raw_database_url or DEFAULT_SQLITE_URL
 
 if DATABASE_URL.startswith("postgres://"):
