@@ -168,6 +168,6 @@ Open the local URL printed by Vite (typically `http://localhost:5173`).
 
 1. Import the GitHub repository in Vercel and set **Root Directory** to `real-time-transcription/frontend`.
 2. Add environment variables in Vercel:
-   - `VITE_API_URL=https://<your-backend-domain>`
-   - `VITE_WS_URL=wss://<your-backend-domain>`
+   - `VITE_API_URL=https://real-time-transcription1-imel.vercel.app/`
+   - `VITE_WS_URL=wss://real-time-transcription1-imel.vercel.app/'
 3. Deploy — `vercel.json` handles Vite builds and SPA routing cleanly.
