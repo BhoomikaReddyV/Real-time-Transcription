@@ -31,7 +31,12 @@ A full-stack real-time Speech-to-Text (STT) and Text-to-Speech (TTS) studio buil
 - **Multilingual Audio Playback (`POST /api/tts`):** Converts saved transcripts into MP3 audio streams via `edge-tts` (`hi-IN-SwaraNeural` / `en-IN-NeerjaNeural`) with automatic fallback to browser `window.speechSynthesis`.
 
 ---
-
+## API & WebSocket Endpoints
+- `WS /ws/transcribe` – Bidirectional WebSocket stream for live Hindi/English speech-to-text transcription
+- `GET /api/transcriptions` – Retrieve saved transcription history (supports search filtering)
+- `POST /api/transcriptions` – Save a new transcription record to PostgreSQL
+- `PUT /api/transcriptions/{id}` – Update an existing transcription text
+- `DELETE /api/transcriptions/{id}` – Delete a transcription record
 ## System Architecture
 
 1. **Audio Capture (Frontend):** React + Vite captures microphone audio chunks via the browser MediaRecorder / Web Audio API.
