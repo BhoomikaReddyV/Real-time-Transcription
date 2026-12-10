@@ -9,7 +9,11 @@ A full-stack real-time Speech-to-Text (STT) and Text-to-Speech (TTS) studio buil
 - **Interactive API Docs (Swagger):** https://real-time-transcription-avj0.onrender.com/docs
 
 ---
-
+## System Architecture
+1. **Audio Capture (Frontend):** React + Vite captures microphone audio chunks via the browser MediaRecorder / Web Audio API.
+2. **Real-Time Streaming:** Audio frames stream over a secure WebSocket (`wss://`) connection to the FastAPI `/ws/transcribe` endpoint.
+3. **Multilingual STT Engine:** The backend processes Hindi and English speech streams and emits partial and final transcript events in real time.
+4. **Persistence & Playback:** Finalized transcripts are stored in Neon PostgreSQL via SQLAlchemy with full CRUD support and browser Text-to-Speech (TTS) playback.
 ## Key Features
 
 - **Real-Time Multilingual Streaming (Hindi + English Code-Switching):** Streams 16 kHz mono PCM16 microphone audio over WebSocket (`/ws/transcribe`) and renders partial and finalized transcripts live as you speak.
