@@ -3,10 +3,10 @@
 ## Real-Time Multilingual Transcription (Hindi + English)
 
 A full-stack real-time Speech-to-Text (STT) and Text-to-Speech (TTS) studio built with **FastAPI**, **React (Vite + Tailwind CSS)**, **WebSockets**, **faster-whisper / Gemini Live API**, **edge-tts**, and **PostgreSQL / SQLite**.
-
-> **Live Demo:** `[Add deployed Frontend URL here]`<br>
-> **Backend API:** `[Add deployed Backend URL here]`<br>
-> **API Docs:** `[Add deployed Backend URL here]/docs`
+## Live Deployment
+- **Frontend (Vercel):** https://real-time-transcription1-imel.vercel.app/
+- **Backend API (Render):** https://real-time-transcription-avj0.onrender.com
+- **Interactive API Docs (Swagger):** https://real-time-transcription-avj0.onrender.com/docs
 
 ---
 
